@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>✨ КОТО-ТЕСТ: Твоя эстетика и вайб ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* чтобы кнопки-нажималки были ещё приятнее */
+        }
+
+        body {
+            min-height: 100vh;
+            background: #ffe4ec;  /* нежно-розовый фон */
+            background-attachment: fixed;
+            font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, 'Pacifico', cursive, sans-serif;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="27" viewBox="0 0 24 27"><polygon points="2,2 22,13 12,16 2,25" fill="%23ff88aa" stroke="%23ffffff" stroke-width="1.5"/><circle cx="8" cy="12" r="2" fill="white"/></svg>') 8 8, auto;
+        }
+
+        /* Летающие котики (анимированные) */
+        .floating-cat {
+            position: fixed;
+            font-size: 48px;
+            pointer-events: none;
+            z-index: 10;
+            animation: flyAround 18s linear infinite;
+            filter: drop-shadow(0 8px 12px rgba(255, 105, 180, 0.3));
+        }
+
+        @keyframes flyAround {
+            0% {
+                transform: translateX(-10%) translateY(110vh) rotate(0deg);
+                opacity: 0.7;
+            }
+            25% {
+                transform: translateX(25vw) translateY(60vh) rotate(10deg);
+            }
+            50% {
+                transform: translateX(70vw) translateY(20vh) rotate(-10deg);
+            }
+            75% {
+                transform: translateX(85vw) translateY(70vh) rotate(5deg);
+            }
+            100% {
+                transform: translateX(110vw) translateY(-20vh) rotate(20deg);
+                opacity: 0.2;
+            }
+        }
+
+        /* разные задержки для котиков */
+        .cat1 { animation-duration: 14s; animation-delay: 0s; left: -50px; top: 0; }
+        .cat2 { animation-duration: 19s; animation-delay: 3s; left: 20%; font-size: 64px; }
+        .cat3 { animation-duration: 22s; animation-delay: 7s; left: 60%; font-size: 55px; }
+        .cat4 { animation-duration: 16s; animation-delay: 2s; left: 80%; font-size: 70px; }
+        .cat5 { animation-duration: 25s; animation-delay: 10s; left: 10%; font-size: 45px; }
+        .cat6 { animation-duration: 20s; animation-delay: 5s; left: 40%; font-size: 60px; }
+        .cat7 { animation-duration: 17s; animation-delay: 12s; left: 70%; font-size: 52px; }
+        .cat8 { animation-duration: 24s; animation-delay: 1s; left: 90%; font-size: 68px; }
+
+        /* Основной контейнер */
+        .quiz-window {
+            max-width: 900px;
+            margin: 20px auto;
+            background: rgba(255, 240, 245, 0.92);
+            backdrop-filter: blur(2px);
+            border-radius: 70px;
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.25), 0 0 0 2px #ffb7c5 inset, 0 0 0 5px white inset;
+            transition: all 0.2s;
+            position: relative;
+            z-index: 20;
+        }
+
+        /* Шапка с котячими ушками */
+        .header {
+            background: #ffb7c5;
+            border-radius: 70px 70px 60px 60px;
+            padding: 20px 24px;
+            text-align: center;
+            color: #fff3f5;
+            text-shadow: 3px 3px 0 #d45a7a;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.6rem;
+            letter-spacing: 2px;
+            font-weight: 800;
+            word-break: keep-all;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            background: #ffdae2;
+            display: inline-block;
+            padding: 5px 18px;
+            border-radius: 50px;
+            color: #b34e6e;
+        }
+
+        /* Прогресс-бар с лапками */
+        .progress-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 30px;
+            background: #fff0f3;
+            border-bottom: 2px dashed #ffbfce;
+            flex-wrap: wrap;
+        }
+
+        .q-counter {
+            background: #ff88aa;
+            padding: 6px 16px;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .progress-bar-bg {
+            flex: 1;
+            height: 14px;
+            background: #ffdbdf;
+            border-radius: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: #ff77a9;
+            border-radius: 30px;
+            transition: width 0.3s ease;
+        }
+
+        .status-cat {
+            font-size: 1.4rem;
+        }
+
+        /* Кнопка-нажималка (просто так) */
+        .click-zone {
+            display: flex;
+            justify-content: center;
+            margin: 10px 20px 0;
+        }
+
+        .just-for-fun-btn {
+            background: #ffc0d0;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 100px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #a53f5e;
+            cursor: pointer;
+            transition: 0.1s linear;
+            box-shadow: 0 5px 0 #b26b82;
+            font-family: monospace;
+        }
+
+        .just-for-fun-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #b26b82;
+        }
+
+        /* Основная часть с вопросами */
+        .quiz-body {
+            padding: 30px 28px 35px;
+        }
+
+        .question-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #8f3f5c;
+            margin-bottom: 24px;
+            background: #fff3f7;
+            display: inline-block;
+            padding: 8px 28px;
+            border-radius: 60px;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin: 20px 0 30px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #ffbfce;
+            border-radius: 100px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+        }
+
+        .option:hover {
+            background: #fff0f5;
+            border-color: #ff88aa;
+            transform: scale(1.01);
+        }
+
+        .option-radio {
+            width: 22px;
+            height: 22px;
+            accent-color: #ff6f91;
+        }
+
+        .option-text {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: #632c44;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        button {
+            border: none;
+            background: #ffd9e2;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #a13e60;
+            font-family: inherit;
+        }
+
+        button.primary {
+            background: #ff8dae;
+            color: white;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        button.primary:hover {
+            background: #ff608c;
+            transform: scale(0.97);
+        }
+
+        button.secondary:hover {
+            background: #ffc2d2;
+        }
+
+        button:disabled {
+            opacity: 0.4;
+            transform: none;
+        }
+
+        /* результат */
+        .result-card {
+            text-align: center;
+        }
+
+        .vibe-emoji {
+            font-size: 5rem;
+            filter: drop-shadow(2px 4px 12px #ff99bb);
+        }
+
+        .vibe-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #e86f92, #b9466a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 15px 0;
+        }
+
+        .vibe-desc {
+            background: #fff2f5;
+            padding: 25px;
+            border-radius: 55px;
+            font-size: 1.2rem;
+            line-height: 1.4;
+            color: #5a2e40;
+            margin: 20px 0;
+        }
+
+        .restart {
+            background: #ff88aa;
+            color: white;
+            font-size: 1.2rem;
+            padding: 12px 32px;
+        }
+
+        footer {
+            background: #ffdee6;
+            text-align: center;
+            padding: 14px;
+            border-radius: 0 0 70px 70px;
+            font-size: 0.8rem;
+            color: #cf6d8c;
+        }
+        @media (max-width: 550px) {
+            .quiz-body { padding: 20px; }
+            .question-text { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Летающие котики 🐱✨ -->
+<div class="floating-cat cat1">🐱‍👤✨</div>
+<div class="floating-cat cat2">🐈💕</div>
+<div class="floating-cat cat3">🐾🐱</div>
+<div class="floating-cat cat4">😺🌸</div>
+<div class="floating-cat cat5">🐈‍⬛🎀</div>
+<div class="floating-cat cat6">🐱🍰</div>
+<div class="floating-cat cat7">😻💖</div>
+<div class="floating-cat cat8">🐱🎈</div>
+
+<div class="quiz-window" id="quizApp">
+    <div class="header">
+        <h1>🐾 КОТО-ВАЙБ ТЕСТ 🎀</h1>
+        <p>✨ твоя эстетика + настроение ✨</p>
+    </div>
+    <div class="progress-area">
+        <span class="q-counter" id="questionCounter">Вопрос 1/10</span>
+        <div class="progress-bar-bg"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="status-cat" id="catStatus">😺 ответь-мяу</span>
+    </div>
+
+    <!-- кнопка "просто так нажать" (кавайная) -->
+    <div class="click-zone">
+        <button class="just-for-fun-btn" id="randomClickBtn">🐾 нажми просто так 🐾</button>
+    </div>
+
+    <div class="quiz-body" id="mainContent">
+        <!-- динамический контент -->
+        <div style="text-align:center;">✨ мяу... загрузка ✨</div>
+    </div>
+    <footer>🐱 коты летают, вайб определяют | 10 вопросов о тебе</footer>
+</div>
+
+<script>
+    // **************** ВОПРОСЫ (10 штук) ****************
+    const QUESTIONS = [
+        { text: "Твой любимый цвет? 🌈", options: ["Розовый / Пастельный", "Фиолетовый / Лавандовый", "Чёрный / Тёмный", "Белый / Кремовый"] },
+        { text: "Любимая еда? 🍣", options: ["Сладости (пирожные, мороженое)", "Фастфуд / Пицца", "Домашняя уютная еда", "Экзотика / Необычное"] },
+        { text: "Какую музыку ты включаешь чаще? 🎧", options: ["K-pop / Попса", "Инди / Лоу-фай", "Альтернатива / Рок", "Классика / Джаз"] },
+        { text: "Твой идеальный вечер? 🌙", options: ["Сериал + плед", "Тусовка с друзьями", "Прогулка под звёздами", "Рисую / творю"] },
+        { text: "Какое животное — твой тотем? 🐾", options: ["Кошка (грация)", "Собака (верность)", "Лиса (хитрость)", "Заяц (нежность)"] },
+        { text: "Твой любимый сезон? 🍂", options: ["Весна (цветение)", "Лето (солнце)", "Осень (уют)", "Зима (магия)"] },
+        { text: "Что ты наденешь на свидание? 👗", options: ["Платье в горошек", "Косуха + кеды", "Оверсайз свитер", "Элегантный костюм"] },
+        { text: "Твой любимый напиток? ☕", options: ["Матча / Раф", "Капучино", "Лимонад", "Горячий шоколад"] },
+        { text: "Какую эстетику ты выбираешь? 📸", options: ["Soft girl / нежная", "Dark academia", "Cottagecore", "Cyber / яркая"] },
+        { text: "Что ты думаешь о котиках? 🐱", options: ["Обожаю! они магия", "Милые, но я собачник", "Нейтрально", "Котики — это вайб"] }
+    ];
+
+    // ВАЙБ-РЕЗУЛЬТАТЫ: для каждого варианта особый стиль эстетики и вайба, суммируем по типам
+    // типы: sweet, dark, cozy, energetic
+    const OPTION_TYPE_MAP = [
+        // вопрос 0: цвета
+        { sweet: 3, dark: 0, cozy: 1, energetic: 0 },      // розовый
+        { sweet: 1, dark: 1, cozy: 2, energetic: 0 },      // фиолетовый
+        { sweet: 0, dark: 3, cozy: 0, energetic: 1 },      // чёрный
+        { sweet: 2, dark: 0, cozy: 2, energetic: 0 },      // белый
+        // вопрос 1: еда
+        { sweet: 3, dark: 0, cozy: 1, energetic: 1 },
+        { sweet: 0, dark: 1, cozy: 0, energetic: 3 },
+        { sweet: 1, dark: 0, cozy: 3, energetic: 0 },
+        { sweet: 1, dark: 2, cozy: 0, energetic: 2 },
+        // вопрос 2: музыка
+        { sweet: 3, dark: 0, cozy: 0, energetic: 2 },
+        { sweet: 1, dark: 1, cozy: 2, energetic: 0 },
+        { sweet: 0, dark: 3, cozy: 0, energetic: 2 },
+        { sweet: 1, dark: 1, cozy: 2, energetic: 0 },
+        // вопрос 3: вечер
+        { sweet: 2, dark: 0, cozy: 3, energetic: 0 },
+        { sweet: 1, dark: 0, cozy: 0, energetic: 3 },
+        { sweet: 1, dark: 1, cozy: 2, energetic: 1 },
+        { sweet: 2, dark: 0, cozy: 1, energetic: 2 },
+        // вопрос 4: тотем
+        { sweet: 2, dark: 1, cozy: 1, energetic: 1 },
+        { sweet: 1, dark: 0, cozy: 2, energetic: 2 },
+        { sweet: 0, dark: 2, cozy: 1, energetic: 2 },
+        { sweet: 3, dark: 0, cozy: 2, energetic: 0 },
+        // вопрос 5: сезон
+        { sweet: 3, dark: 0, cozy: 1, energetic: 1 },
+        { sweet: 1, dark: 0, cozy: 0, energetic: 3 },
+        { sweet: 1, dark: 1, cozy: 3, energetic: 0 },
+        { sweet: 0, dark: 2, cozy: 2, energetic: 0 },
+        // вопрос 6: одежда
+        { sweet: 3, dark: 0, cozy: 1, energetic: 0 },
+        { sweet: 0, dark: 2, cozy: 0, energetic: 3 },
+        { sweet: 1, dark: 0, cozy: 3, energetic: 0 },
+        { sweet: 1, dark: 2, cozy: 1, energetic: 1 },
+        // вопрос 7: напиток
+        { sweet: 2, dark: 0, cozy: 1, energetic: 1 },
+        { sweet: 1, dark: 0, cozy: 2, energetic: 0 },
+        { sweet: 1, dark: 1, cozy: 0, energetic: 2 },
+        { sweet: 3, dark: 0, cozy: 1, energetic: 1 },
+        // вопрос 8: эстетика
+        { sweet: 3, dark: 0, cozy: 1, energetic: 0 },
+        { sweet: 0, dark: 3, cozy: 1, energetic: 0 },
+        { sweet: 1, dark: 0, cozy: 3, energetic: 1 },
+        { sweet: 1, dark: 1, cozy: 0, energetic: 3 },
+        // вопрос 9: котики
+        { sweet: 3, dark: 0, cozy: 1, energetic: 1 },
+        { sweet: 1, dark: 0, cozy: 0, energetic: 2 },
+        { sweet: 1, dark: 1, cozy: 1, energetic: 1 },
+        { sweet: 2, dark: 0, cozy: 2, energetic: 1 }
+    ];
+
+    // Соответствие типов финальному вайбу
+    const VIBE_DICT = {
+        sweet: {
+            emoji: "🍬🍰🎀",
+            title: "✨ САХАРНАЯ ФЕЯ ✨",
+            desc: "Твоя эстетика — пастельные тона, мягкие плюши, карамельные дни. Ты нежный(ая) романтик, который приносит уют и сладость в этот мир. Твой вайб — «десертное утро с котом на коленях»."
+        },
+        dark: {
+            emoji: "🌙🕸️🥀",
+            title: "🌙 ТАИНСТВЕННАЯ ДУША 🌙",
+            desc: "Тёмная академия, загадка и глубина. Ты притягиваешь магнетизмом ночи, обожаешь мистику и искусство. Твой вайб — элегантная меланхолия с ноткой романтики."
+        },
+        cozy: {
+            emoji: "☕📖🧸",
+            title: "🍂 УЮТНЫЙ ХОМЯК 🍂",
+            desc: "Ты любишь пледики, свечи и чай с печеньками. Твоя эстетика — hygge, книжные уголки и объятия. Твой вайб — самый тёплый и надёжный."
+        },
+        energetic: {
+            emoji: "⚡🎧🌸",
+            title: "✨ ЭНЕРГИЧНЫЙ ВИХРЬ ✨",
+            desc: "Ты яркая, быстрая, как поп-рокет. Любишь приключения, движ, новые знакомства. Твой вайб — фестиваль, неон и вечная весна."
+        }
+    };
+
+    // глобальное состояние
+    let currentIndex = 0;
+    let userAnswers = new Array(10).fill(null);  // индекс выбранного варианта (0-3)
+    let quizFinished = false;
+
+    const mainDiv = document.getElementById('mainContent');
+    const qCounterSpan = document.getElementById('questionCounter');
+    const progressFillDiv = document.getElementById('progressFill');
+    const catStatusSpan = document.getElementById('catStatus');
+
+    function updateProgress() {
+        if (quizFinished) return;
+        qCounterSpan.innerText = `Вопрос ${currentIndex+1}/10`;
+        const percent = (currentIndex / 10) * 100;
+        progressFillDiv.style.width = `${percent}%`;
+        const isAnswered = (userAnswers[currentIndex] !== null && userAnswers[currentIndex] !== undefined);
+        if (isAnswered) catStatusSpan.innerHTML = "🐱 ответик есть! 💖";
+        else catStatusSpan.innerHTML = "😺 жду твоего выбора...";
+    }
+
+    // подсчёт результатов
+    function computeVibe() {
+        let totalScores = { sweet: 0, dark: 0, cozy: 0, energetic: 0 };
+        for (let i = 0; i < userAnswers.length; i++) {
+            const ansIdx = userAnswers[i];
+            if (ansIdx !== null && ansIdx !== undefined) {
+                const idxMap = i * 4 + ansIdx;
+                const points = OPTION_TYPE_MAP[idxMap];
+                if (points) {
+                    totalScores.sweet += points.sweet;
+                    totalScores.dark += points.dark;
+                    totalScores.cozy += points.cozy;
+                    totalScores.energetic += points.energetic;
+                }
+            }
+        }
+        let maxType = "sweet";
+        let maxVal = totalScores.sweet;
+        if (totalScores.dark > maxVal) { maxVal = totalScores.dark; maxType = "dark"; }
+        if (totalScores.cozy > maxVal) { maxVal = totalScores.cozy; maxType = "cozy"; }
+        if (totalScores.energetic > maxVal) { maxVal = totalScores.energetic; maxType = "energetic"; }
+        return { type: maxType, scores: totalScores };
+    }
+
+    function renderResult() {
+        const vibe = computeVibe();
+        const info = VIBE_DICT[vibe.type];
+        const html = `
+            <div class="result-card">
+                <div class="vibe-emoji">${info.emoji}</div>
+                <div class="vibe-title">${info.title}</div>
+                <div class="vibe-desc">${info.desc}<br><br>
+                    <span style="background:#ffecf0; padding: 6px 12px; border-radius: 40px;">💗 твоя уникальная комбинация 💗</span>
+                    <div style="margin-top: 16px; font-size: 0.9rem;">🍰 сладость: ${vibe.scores.sweet} &nbsp;|🌙 мистика: ${vibe.scores.dark}<br>📖 уют: ${vibe.scores.cozy} &nbsp;|⚡ энергия: ${vibe.scores.energetic}</div>
+                </div>
+                <button class="restart" id="restartQuiz">🎀 ПРОЙТИ ЗАНОВО 🎀</button>
+            </div>
+        `;
+        mainDiv.innerHTML = html;
+        qCounterSpan.innerText = "Результат ✨";
+        progressFillDiv.style.width = "100%";
+        catStatusSpan.innerHTML = "🐱 твой вайб готов! 💕";
+        document.getElementById('restartQuiz')?.addEventListener('click', () => resetAndStart());
+    }
+
+    function renderCurrentQuestion() {
+        if (quizFinished) return;
+        if (currentIndex >= QUESTIONS.length) {
+            quizFinished = true;
+            renderResult();
+            return;
+        }
+        const q = QUESTIONS[currentIndex];
+        const saved = userAnswers[currentIndex];
+        let optionsHtml = '';
+        q.options.forEach((opt, idx) => {
+            const checkedAttr = (saved === idx) ? 'checked' : '';
+            optionsHtml += `
+                <div class="option" data-opt-index="${idx}">
+                    <input type="radio" class="option-radio" name="qOption" value="${idx}" id="opt_${idx}" ${checkedAttr}>
+                    <label class="option-text" for="opt_${idx}">${escapeHtml(opt)}</label>
+                </div>
+            `;
+        });
+
+        const buttonsHtml = `
+            <div class="nav-buttons">
+                <button class="secondary" id="prevBtn" ${currentIndex === 0 ? 'disabled' : ''}>← Мяу назад</button>
+                <button class="primary" id="nextBtn">${currentIndex === 9 ? 'Показать вайб ✨' : 'Далее →'}</button>
+            </div>
+        `;
+
+        const mainHtml = `
+            <div class="question-text">${escapeHtml(q.text)}</div>
+            <div class="options-grid" id="optionsGrid">
+                ${optionsHtml}
+            </div>
+            ${buttonsHtml}
+        `;
+
+        mainDiv.innerHTML = mainHtml;
+
+        // обработчики radio
+        const radios = document.querySelectorAll('input[name="qOption"]');
+        radios.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const val = parseInt(e.target.value);
+                userAnswers[currentIndex] = val;
+                updateProgress();
+                catStatusSpan.innerHTML = "🐱 сохранено! 🎀";
+                setTimeout(() => { if(!quizFinished) updateProgress(); }, 800);
+            });
+        });
+        // клик по всей option
+        document.querySelectorAll('.option').forEach(optDiv => {
+            const radio = optDiv.querySelector('input');
+            optDiv.addEventListener('click', (e) => {
+                if (e.target.tagName !== 'INPUT') radio?.click();
+            });
+        });
+
+        document.getElementById('prevBtn')?.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderCurrentQuestion();
+                updateProgress();
+            }
+        });
+        document.getElementById('nextBtn')?.addEventListener('click', () => {
+            if (userAnswers[currentIndex] === null || userAnswers[currentIndex] === undefined) {
+                alert("🐱 выбери вариант, мяу!");
+                return;
+            }
+            if (currentIndex === 9) {
+                quizFinished = true;
+                renderResult();
+            } else {
+                currentIndex++;
+                renderCurrentQuestion();
+                updateProgress();
+            }
+        });
+        updateProgress();
+    }
+
+    function resetAndStart() {
+        currentIndex = 0;
+        userAnswers.fill(null);
+        quizFinished = false;
+        renderCurrentQuestion();
+        updateProgress();
+        catStatusSpan.innerHTML = "😺 новый тест! мяу";
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // КНОПКА "ПРОСТО ТАК НАЖАТЬ" - рандомные котики и фразы
+    const funBtn = document.getElementById('randomClickBtn');
+    if (funBtn) {
+        const messages = ["🐱 МЯУ! 🐱", "💕 пушистое счастье 💕", "🍰 кексик тебе в ленту", "🎀 котятко шлёт поцелуй!", "✨ вайб +100 ✨", "🐾 лапка вверх 🐾", "😻 ура, нажал(а)!"];
+        funBtn.addEventListener('click', () => {
+            const randMsg = messages[Math.floor(Math.random() * messages.length)];
+            catStatusSpan.innerHTML = randMsg;
+            setTimeout(() => { if (!quizFinished) updateProgress(); else catStatusSpan.innerHTML = "✨ кото-магия ✨"; }, 1200);
+            // добавим маленький эффект летающего котика на секунду
+            const fakeCat = document.createElement('div');
+            fakeCat.className = 'floating-cat';
+            fakeCat.style.position = 'fixed';
+            fakeCat.style.left = Math.random() * 80 + '%';
+            fakeCat.style.top = '70%';
+            fakeCat.style.fontSize = '40px';
+            fakeCat.style.pointerEvents = 'none';
+            fakeCat.style.animation = 'none';
+            fakeCat.innerText = '🐱💥';
+            document.body.appendChild(fakeCat);
+            setTimeout(() => fakeCat.remove(), 800);
+        });
+    }
+
+    // инициализация
+    resetAndStart();
+</script>
+</body>
+</html>
+
+        
